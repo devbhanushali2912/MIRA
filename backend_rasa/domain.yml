@@ -1,0 +1,129 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - ask_symptoms
+  - ask_vaccine_status
+  - set_language
+  - affirm
+  - deny
+  - bot_challenge
+
+
+slots:
+  language:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: language
+
+entities:
+  - language
+  - symptom
+
+responses:
+  utter_greet:
+    - text: "Hello! How can I help you today?"
+      condition:
+        - type: slot
+          name: language
+          value: "en"
+    - text: "नमस्ते! मैं आज आपकी कैसे मदद कर सकती हूँ?"
+      condition:
+        - type: slot
+          name: language
+          value: "hi"
+    - text: "ନମସ୍କାର! ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?"
+      condition:
+        - type: slot
+          name: language
+          value: "or"
+
+  utter_goodbye:
+    - text: "Goodbye!"
+      condition:
+        - type: slot
+          name: language
+          value: "en"
+    - text: "अलविदा!"
+      condition:
+        - type: slot
+          name: language
+          value: "hi"
+    - text: "ବିଦାୟ!"
+      condition:
+        - type: slot
+          name: language
+          value: "or"
+
+  utter_ask_language:
+    - text: "Choose your language: English / हिन्दी / ଓଡ଼ିଆ"
+      buttons:
+        - title: "English"
+          payload: "/set_language{\"language\":\"en\"}"
+        - title: "हिन्दी"
+          payload: "/set_language{\"language\":\"hi\"}"
+        - title: "ଓଡ଼ିଆ"
+          payload: "/set_language{\"language\":\"or\"}"
+
+  utter_ask_symptoms:
+    - text: "What symptoms are you experiencing?"
+      condition:
+        - type: slot
+          name: language
+          value: "en"
+    - text: "आप किन लक्षणों का अनुभव कर रहे हैं?"
+      condition:
+        - type: slot
+          name: language
+          value: "hi"
+    - text: "ଆପଣ କେଉଁ ଲକ୍ଷଣ ଅନୁଭବ କରୁଛନ୍ତି?"
+      condition:
+        - type: slot
+          name: language
+          value: "or"
+
+  utter_ask_vaccine_status:
+    - text: "Have you received your vaccination?"
+      condition:
+        - type: slot
+          name: language
+          value: "en"
+    - text: "क्या आपने अपनी वैक्सीन लगवाई है?"
+      condition:
+        - type: slot
+          name: language
+          value: "hi"
+    - text: "ଆପଣ ଟୀକା ନେଇଛନ୍ତି କି?"
+      condition:
+        - type: slot
+          name: language
+          value: "or"
+
+  utter_iamabot:
+    - text: "I am a bot, here to assist you."
+      condition:
+        - type: slot
+          name: language
+          value: "en"
+    - text: "मैं एक बॉट हूँ, आपकी मदद करने के लिए यहाँ हूँ।"
+      condition:
+        - type: slot
+          name: language
+          value: "hi"
+    - text: "ମୁଁ ଏକ ବୋଟ୍, ଆପଣଙ୍କୁ ସାହାଯ୍ୟ କରିବା ପାଇଁ ଏଠାରେ ଅଛି।"
+      condition:
+        - type: slot
+          name: language
+          value: "or"
+
+
+actions:
+  - action_set_language
+  - action_n8n_webhook
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

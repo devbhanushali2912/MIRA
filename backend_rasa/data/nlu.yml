@@ -1,0 +1,35 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hello
+    - hey
+    - hi
+    - नमस्ते
+    - ନମସ୍କାର
+
+- intent: goodbye
+  examples: |
+    - bye
+    - see you
+    - goodbye
+    - अलविदा
+    - ବିଦାୟ
+
+- intent: set_language
+  examples: |
+    - I want to speak in English
+    - change language to [Hindi](language)
+    - set language to [Odia](language)
+    - हिन्दी में बात करें
+    - ଓଡ଼ିଆରେ କଥା କହନ୍ତୁ
+
+- intent: ask_symptoms
+  examples: |
+    - I have fever
+    - headache
+    - मुझे बुखार है
+    - सिर दर्द
+    - ମୋର ଜ୍ୱର ଅଛି
+    - ମୁଣ୍ଡ ବିଷ

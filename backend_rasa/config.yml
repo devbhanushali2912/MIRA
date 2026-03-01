@@ -1,0 +1,110 @@
+# Rasa Configuration for Multilingual Healthcare Chatbot
+# Supports English, Hindi, and Odia languages
+
+version: '3.1'
+
+language: en
+
+pipeline:
+  # Tokenizer must run before any featurizer that depends on tokens
+  - name: "WhitespaceTokenizer"
+    intent_tokenization_flag: false
+    intent_split_symbol: "_"
+
+  # Multilingual language model for NLU features
+  - name: "LanguageModelFeaturizer"
+    model_name: "xlm-roberta-base"
+    cache_dir: null
+
+  - name: "RegexFeaturizer"
+    case_sensitive: false
+    use_lookup_tables: true
+    use_regexes: true
+    use_word_boundaries: true
+
+  - name: "LexicalSyntacticFeaturizer"
+
+  - name: "CountVectorsFeaturizer"
+    analyzer: "word"
+    min_ngram: 1
+    max_ngram: 2
+    use_shared_vocab: true
+    additional_vocabulary_size:
+      text: 1000
+      response: 1000
+      action_text: 1000
+
+  - name: "CountVectorsFeaturizer"
+    analyzer: "char_wb"
+    min_ngram: 1
+    max_ngram: 4
+    use_shared_vocab: true
+    additional_vocabulary_size:
+      text: 1000
+      response: 1000
+      action_text: 1000
+
+  - name: "DIETClassifier"
+    epochs: 300
+    constrain_similarities: true
+    model_confidence: "softmax"
+    entity_recognition: true
+    intent_classification: true
+    use_masked_language_model: false
+    BILOU_flag: true
+    return_confidences: true
+    share_hidden_layers: false
+    transformer_size: 256
+    number_of_transformer_layers: 2
+    number_of_attention_heads: 4
+    batch_size: 64
+    batch_strategy: "balanced"
+    random_seed: 1
+    learning_rate: 0.001
+
+  - name: "EntitySynonymMapper"
+
+  - name: "ResponseSelector"
+    epochs: 100
+    constrain_similarities: true
+
+policies:
+  - name: "MemoizationPolicy"
+    max_history: 5
+
+  - name: "RulePolicy"
+    core_fallback_threshold: 0.4
+    core_fallback_action_name: "action_default_fallback"
+    enable_fallback_prediction: true
+
+  - name: "UnexpecTEDIntentPolicy"
+    max_history: 5
+    epochs: 50
+    constrain_similarities: true
+    model_confidence: "softmax"
+    similarity_type: "auto"
+    loss_type: "cross_entropy"
+    ranking_length: 10
+    maximum_positive_similarity: 0.8
+    maximum_negative_similarity: -0.4
+    use_maximum_negative_similarity: true
+    learning_rate: 0.001
+
+  - name: "TEDPolicy"
+    max_history: 5
+    epochs: 50
+    constrain_similarities: true
+    model_confidence: "softmax"
+    similarity_type: "auto"
+    loss_type: "cross_entropy"
+    ranking_length: 10
+    maximum_positive_similarity: 0.8
+    maximum_negative_similarity: -0.4
+    use_maximum_negative_similarity: true
+    learning_rate: 0.001
+    number_of_transformer_layers: 1
+    transformer_size: 256
+
+assistant_id: "healthcare_assistant_multilingual"
+recipe: default.v1
+debug_plots: false
